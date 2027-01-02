@@ -1,19 +1,21 @@
 {
-  "name": "taskbar-lyrics",
-  "version": "0.2.6",
-  "description": "网易云任务栏歌词",
-  "main": "dist/main.js",
-  "repository": "https://github.com/GZHback/TaskbarLyrics-BetterNCM",
-  "author": "guzhu <3251711961@qq.com>",
-  "license": "MIT",
-  "private": false,
-  "dependencies": {},
-  "devDependencies": {
-    "esbuild": "^0.17.13"
-  },
-  "scripts": {
-    "build:dev": "esbuild ./src/main.ts --bundle --format=iife --outdir=dist --sourcemap=inline --watch --target=chrome91",
-    "build": "esbuild ./src/main.ts --bundle --minify --format=iife --outdir=dist --target=chrome91",
-    "analyze": "esbuild --bundle ./src/main.ts --outdir=dist --minify --analyze=verbose"
-  }
+    "name":  "taskbar-lyrics",
+    "version":  "0.2.7",
+    "description":  "网易云任务栏歌词",
+    "main":  "dist/main.js",
+    "repository":  "https://github.com/GZHback/TaskbarLyrics-BetterNCM",
+    "author":  "guzhu \u003c3251711961@qq.com\u003e",
+    "license":  "MIT",
+    "private":  false,
+    "dependencies":  {
+
+                     },
+    "devDependencies":  {
+                            "esbuild":  "^0.17.13"
+                        },
+    "scripts":  {
+                    "build:dev":  "esbuild ./src/main.ts --bundle --format=iife --outdir=dist --sourcemap=inline --watch --target=chrome91",
+                    "build":  "esbuild ./src/main.ts --bundle --minify --format=iife --outdir=dist --target=chrome91",
+                    "analyze":  "esbuild --bundle ./src/main.ts --outdir=dist --minify --analyze=verbose"
+                }
 }

@@ -161,8 +161,52 @@ function normalizeWordSpacing(words: WordTiming[]): WordTiming[] {
         }
         result.pop();
     }
-    return result;
+    return normalizeApostropheSpacing(result);
 }
+const CONTRACTION_SUFFIX =
+    /^(?:s|t|d|m|re|ve|ll)(?![A-Za-z0-9])/i;
+const JOINED_CONTRACTION_SUFFIX =
+    /^(?:s|t|d|m|re|ve|ll|em|all)(?![A-Za-z0-9])/i;
+
+/**
+ * yrc 有时将缩写拆成 `she' ` + `s ` 或 `you ` + `'re`，保留原始空格会显示为
+ * `she' s` / `you 're`。仅在撇号明显属于缩写时合并；`smilin' on`、`Let 'em`
+ * 这类词尾撇号和前置撇号词保持原空格。
+ */
+function normalizeApostropheSpacing(words: WordTiming[]): WordTiming[] {
+    for (let i = 1; i < words.length; i++) {
+        const previous = words[i - 1];
+        if (!previous.text.endsWith(" ")) {
+            continue;
+        }
+        const current = words[i].text;
+        if (!current.startsWith("'") && !current.startsWith("’")) {
+            continue;
+        }
+        const rest = current.slice(1).replace(/^ +/, "");
+        const suffix = rest || (words[i + 1]?.text ?? "").replace(/^ +/, "");
+        if (CONTRACTION_SUFFIX.test(suffix)) {
+            previous.text = previous.text.replace(/ +$/, "");
+        }
+    }
+
+    for (let i = 0; i < words.length - 1; i++) {
+        const current = words[i];
+        const next = words[i + 1];
+        if (/['’] +$/.test(current.text)) {
+            if (JOINED_CONTRACTION_SUFFIX.test(next.text)) {
+                current.text = current.text.replace(/ +$/, "");
+            }
+        } else if (/['’]$/.test(current.text) && /^ +/.test(next.text)) {
+            const suffix = next.text.replace(/^ +/, "");
+            if (JOINED_CONTRACTION_SUFFIX.test(suffix)) {
+                next.text = suffix;
+            }
+        }
+    }
+    return words;
+}
+
 
 /**
  * 解析网易云逐字歌词（yrc）。
